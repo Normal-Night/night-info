@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NIGHTT'S INFO</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-image: url("Nightt.gif");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh; /* Dùng min-height để không bị cắt nội dung trên mobile */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        .glass-box {
+            background: rgba(255, 255, 255, 0.25); 
+            width: 90vw; 
+            max-width: 1200px; /* Giới hạn độ rộng tối đa trên màn hình lớn */
+            min-height: 80vh; 
+            border-radius: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            position: relative; 
+            display: flex;
+            align-items: center;
+            padding: 50px;
+            box-sizing: border-box;
+            gap: 40px;
+            perspective: 1000px; 
+            margin: 20px; /* Tạo khoảng cách an toàn với mép màn hình */
+        }
+
+        .content-left { flex: 1.2; }
+
+        h1 {
+            margin: 0 0 20px 0;
+            font-size: clamp(2em, 5vw, 3.5em); /* Chữ tự thu nhỏ theo màn hình */
+            text-shadow: 3px 3px 10px rgba(0,0,0,0.5);
+            font-weight: 900;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .info-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            font-size: clamp(1em, 2vw, 1.4em); /* Cỡ chữ linh hoạt */
+            line-height: 1.8; 
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.6);
+        }
+
+        .label {
+            font-weight: bold;
+            color: #e0e0e0;
+            text-transform: uppercase;
+            font-size: 0.85em;
+            letter-spacing: 1px;
+            margin-right: 10px;
+        }
+
+        #countdown { color: #ffeb3b; font-weight: bold; font-family: monospace; }
+        .status-dot { color: #4CAF50; }
+
+        .image-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            transform-style: preserve-3d;
+            width: 100%;
+        }
+
+        .character-img {
+            width: 100%;
+            max-width: 500px; /* To nhất là 500px trên PC */
+            aspect-ratio: 1/1; /* Luôn giữ hình vuông */
+            border-radius: 30px; 
+            object-fit: cover; 
+            border: 5px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            animation: floating 4s ease-in-out infinite;
+            transition: transform 0.3s ease-out, box-shadow 0.3s ease, opacity 0.3s ease;
+            will-change: transform;
+        }
+
+        @keyframes floating {
+            0% { transform: translateZ(20px) translateY(0px); }
+            50% { transform: translateZ(20px) translateY(-15px); }
+            100% { transform: translateZ(20px) translateY(0px); }
+        }
+
+        .arrow {
+            position: absolute;
+            background: rgba(0, 0, 0, 0.4);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            cursor: pointer;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.2em;
+            transition: all 0.3s ease;
+            z-index: 20;
+        }
+
+        .arrow:hover { 
+            background: rgba(255, 255, 255, 0.3); 
+            transform: scale(1.1); 
+            border-color: white;
+        }
+        
+        .prev { left: -15px; }
+        .next { right: -15px; }
+
+        /* 2. MEDIA QUERIES: Dành riêng cho Điện thoại & Máy tính bảng */
+        @media (max-width: 900px) {
+            .glass-box {
+                flex-direction: column; /* Chuyển sang hàng dọc */
+                padding: 40px 25px;
+                text-align: center;
+                min-height: auto;
+            }
+
+            .content-left {
+                margin-bottom: 30px;
+            }
+
+            .info-list {
+                line-height: 2.2;
+            }
+
+            .character-img {
+                max-width: 80%; /* Ảnh nhỏ lại trên mobile cho cân đối */
+            }
+
+            .prev { left: 0px; }
+            .next { right: 0px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="glass-box">
+        <div class="content-left">
+            <h1>NIGHTT'S INFO:</h1>
+            <ul class="info-list">
+                <li><span class="label">AGE:</span> 16 (Turning 17 in: <span id="countdown">Loading...</span>)</li>
+                <li><span class="label">LANGUAGE:</span> English</li>
+                <li><span class="label">HOBBY:</span> Coding ; Playing Game (GI and HSR)</li>
+                <li><span class="label">STATUS:</span> <span class="status-dot">●</span> Online / Idle / Coding...</li>
+                <li><span class="label">LEARNING:</span> HTML && CSS / C++ / Python...</li>
+                <li><span class="label">GOAL:</span> IELTS Band 7.0 / HUST University</li>
+            </ul>
+        </div>
+
+        <div class="image-container" id="imgContainer">
+            <button class="arrow prev" onclick="changeImage(-1)">&#10094;</button>
+            <img src="Flins(1).png" id="mainImage" class="character-img">
+            <button class="arrow next" onclick="changeImage(1)">&#10095;</button>
+        </div>
+    </div>
+
+    <script>
+        const images = ["Flins(1).png", "Wrio(1).png"]; 
+        let currentIndex = 0;
+        const img = document.getElementById("mainImage");
+        const container = document.getElementById("imgContainer");
+
+        // Xoay ảnh theo chuột (Chỉ bật trên PC để tránh lỗi trên Mobile cảm ứng)
+        if (window.innerWidth > 900) {
+            container.addEventListener("mousemove", (e) => {
+                const rect = container.getBoundingClientRect();
+                const x = e.clientX - rect.left; 
+                const y = e.clientY - rect.top;  
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const rotateX = ((y - centerY) / centerY) * -15; 
+                const rotateY = ((x - centerX) / centerX) * 15;
+
+                img.style.animation = "none";
+                img.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.05)`;
+            });
+
+            container.addEventListener("mouseleave", () => {
+                img.style.transform = `rotateX(0deg) rotateY(0deg) scale(1)`;
+                setTimeout(() => {
+                    img.style.animation = "floating 4s ease-in-out infinite";
+                }, 300);
+            });
+        }
+
+        function changeImage(direction) {
+            img.style.opacity = 0;
+            setTimeout(() => {
+                currentIndex += direction;
+                if (currentIndex >= images.length) currentIndex = 0;
+                if (currentIndex < 0) currentIndex = images.length - 1;
+                img.src = images[currentIndex];
+                img.style.opacity = 1;
+            }, 300);
+        }
+
+        function updateCountdown() {
+            const now = new Date();
+            let nextBirthday = new Date(2026, 8, 9, 0, 0, 0);
+            const diff = nextBirthday - now;
+            if (diff <= 0) {
+                document.getElementById("countdown").innerHTML = "HAPPY BIRTHDAY!";
+                return;
+            }
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const secs = Math.floor((diff % (1000 * 60)) / 1000);
+            document.getElementById("countdown").innerHTML = days + "d " + hours + "h " + mins + "m " + secs + "s";
+        }
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+    </script>
+</body>
+</html>
